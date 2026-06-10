@@ -114,6 +114,7 @@ local keymaps = {
 			{ 'n', '<A-d>', ':lua term_lazydocker()<CR>', { desc = 'Open lazydocker' } },
 			{ 'n', '<A-y>', ':lua term_yazi()<CR>', { desc = 'Open yazi' } },
 			{ 'n', '<A-s>', ':lua term_spt()<CR>', { desc = 'Open spt' } },
+			{ 'n', '<A-p>', ':lua term_cursor()<CR>', { desc = 'Open cursor agent' } },
 		},
 	},
 	cmp = {

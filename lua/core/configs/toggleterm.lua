@@ -34,3 +34,14 @@ local sptTerminal = Terminal:new { cmd = 'spt', direction = 'float' }
 function _G.term_spt()
 	sptTerminal:toggle()
 end
+
+local cursorTerminal = Terminal:new {
+	cmd = 'cursor-agent',
+	direction = 'vertical',
+	auto_scroll = false,
+}
+
+function _G.term_cursor()
+	local size = math.floor(vim.o.columns * 0.4)
+	cursorTerminal:toggle(size)
+end
