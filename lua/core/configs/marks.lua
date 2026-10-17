@@ -1,6 +1,6 @@
 local mappings = {
-	next = '<C-;>',
-	prev = '<C-,>',
+	next = '<Tab>',
+	prev = '<S-Tab>',
 	preview = '<Leader>mp',
 	set_next = '<Leader><Leader>m',
 	delete = '<Leader>md',
