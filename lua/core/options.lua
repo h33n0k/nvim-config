@@ -82,3 +82,17 @@ vim.api.nvim_set_hl(0, 'FloatBorder', { bg = 'none' })
 
 -- Optionally enable clipboard integration
 -- vim.opt.clipboard:append("unnamedplus")
+
+-- Quickfixes
+vim.opt.grepprg = table.concat({
+	'rg',
+	'--vimgrep',
+	'--smart-case',
+	'--hidden',
+	'--glob \'!**/node_modules/**\'',
+	'--glob \'!**/dist/**\'',
+	'--glob \'!**/.git/**\'',
+	'--glob \'!**/coverage/**\'',
+}, ' ')
+
+vim.opt.grepformat = '%f:%l:%c:%m'
