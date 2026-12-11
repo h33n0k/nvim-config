@@ -29,7 +29,7 @@ function _G.term_yazi()
 	yaziTerminal:toggle()
 end
 
-local sptTerminal = Terminal:new { cmd = 'spt', direction = 'float' }
+local sptTerminal = Terminal:new { cmd = 'spotatui', direction = 'float' }
 function _G.term_spt()
 	sptTerminal:toggle()
 end
