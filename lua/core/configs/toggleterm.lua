@@ -40,7 +40,7 @@ function _G.term_shell()
 end
 
 local cursorTerminal = Terminal:new {
-	cmd = 'cursor-agent',
+	cmd = 'opencode',
 	direction = 'vertical',
 	auto_scroll = false,
 }

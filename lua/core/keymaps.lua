@@ -115,6 +115,7 @@ local keymaps = {
 			{ { 'n', 't' }, '<A-y>', '<Cmd>lua term_yazi()<CR>', { desc = 'Toggle yazi' } },
 			{ { 'n', 't' }, '<A-s>', '<Cmd>lua term_spt()<CR>', { desc = 'Toggle spt' } },
 			{ { 'n', 't' }, '<A-:>', '<Cmd>lua term_shell()<CR>', { desc = 'Toggle shell terminal' } },
+			{ { 'n', 't' }, '<A-p>', '<Cmd>lua term_cursor()<CR>', { desc = 'Toggle cursor agent' } },
 		},
 	},
 	cmp = {
