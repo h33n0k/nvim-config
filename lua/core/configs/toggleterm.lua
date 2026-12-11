@@ -1,6 +1,5 @@
 require('toggleterm').setup {
 	size = 10,
-	open_mapping = [[<A-:>]],
 	hide_numbers = true,
 	shade_filetypes = {},
 	shade_terminals = true,
@@ -33,6 +32,11 @@ end
 local sptTerminal = Terminal:new { cmd = 'spt', direction = 'float' }
 function _G.term_spt()
 	sptTerminal:toggle()
+end
+
+local shellTerminal = Terminal:new { cmd = 'zsh', direction = 'float' }
+function _G.term_shell()
+	shellTerminal:toggle()
 end
 
 local cursorTerminal = Terminal:new {

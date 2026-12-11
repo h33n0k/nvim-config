@@ -110,11 +110,11 @@ local keymaps = {
 	toggleterm = {
 		deps = { 'toggleterm' },
 		maps = {
-			{ 'n', '<A-g>', ':lua term_lazygit()<CR>', { desc = 'Open lazygit' } },
-			{ 'n', '<A-d>', ':lua term_lazydocker()<CR>', { desc = 'Open lazydocker' } },
-			{ 'n', '<A-y>', ':lua term_yazi()<CR>', { desc = 'Open yazi' } },
-			{ 'n', '<A-s>', ':lua term_spt()<CR>', { desc = 'Open spt' } },
-			{ 'n', '<A-p>', ':lua term_cursor()<CR>', { desc = 'Open cursor agent' } },
+			{ { 'n', 't' }, '<A-g>', '<Cmd>lua term_lazygit()<CR>', { desc = 'Toggle lazygit' } },
+			{ { 'n', 't' }, '<A-d>', '<Cmd>lua term_lazydocker()<CR>', { desc = 'Toggle lazydocker' } },
+			{ { 'n', 't' }, '<A-y>', '<Cmd>lua term_yazi()<CR>', { desc = 'Toggle yazi' } },
+			{ { 'n', 't' }, '<A-s>', '<Cmd>lua term_spt()<CR>', { desc = 'Toggle spt' } },
+			{ { 'n', 't' }, '<A-:>', '<Cmd>lua term_shell()<CR>', { desc = 'Toggle shell terminal' } },
 		},
 	},
 	cmp = {
