@@ -10,6 +10,7 @@ require('nvim-treesitter').install {
 	'sql',
 	'tsx',
 	'typescript',
+	'yaml',
 }
 
 vim.api.nvim_create_autocmd('FileType', {
