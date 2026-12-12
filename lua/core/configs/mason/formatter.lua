@@ -15,6 +15,8 @@ conform.setup {
 		graphql = { 'prettier' },
 		lua = { 'stylua' },
 		python = { 'isort', 'black' },
+		terraform = { 'terraform_fmt' },
+		['terraform-vars'] = { 'terraform_fmt' },
 	},
 	format_on_save = {
 		lsp_fallback = true,

@@ -25,5 +25,9 @@ return {
 		-- Typescript
 		'biome',
 		'ts_ls',
+
+		-- Terraform
+		'terraformls',
+		'tflint',
 	},
 }
