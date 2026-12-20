@@ -4,59 +4,46 @@ require 'core.autocmds'
 vim.g.mapleader = ' '
 K = require 'core.keymaps'
 
--- Install packer
-local packerPath = vim.fn.stdpath 'data' .. '/site/pack/packer/start/packer.nvim'
-
-if vim.fn.has 'win32' == 1 or vim.fn.has 'win64' == 1 then
-	local function get_env(var, default)
-		local value = vim.fn.getenv(var)
-		return (value ~= nil and value ~= '') and value or default
+-- Install lazy.nvim
+local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+	local out = vim.fn.system {
+		'git',
+		'clone',
+		'--filter=blob:none',
+		'--branch=stable',
+		'https://github.com/folke/lazy.nvim.git',
+		lazypath,
+	}
+	if vim.v.shell_error ~= 0 then
+		vim.api.nvim_echo({
+			{ 'Failed to clone lazy.nvim:\n', 'ErrorMsg' },
+			{ out, 'WarningMsg' },
+			{ '\nPress any key to exit...' },
+		}, true, {})
+		vim.fn.getchar()
+		os.exit(1)
 	end
-
-	local username = get_env('USERNAME', 'Default')
-	local local_appdata = get_env('LOCALAPPDATA', 'C:\\Users\\' .. username .. '\\AppData\\Local')
-
-	packerPath = local_appdata .. '\\nvim-data\\site\\pack\\packer\\start\\packer.nvim'
 end
-
-local ensure_packer = function()
-	if vim.fn.empty(vim.fn.glob(packerPath)) > 0 then
-		vim.fn.mkdir(vim.fn.fnamemodify(packerPath, ':h'), 'p')
-		vim.fn.system {
-			'git',
-			'clone',
-			'--depth',
-			'1',
-			'https://github.com/wbthomason/packer.nvim',
-			packerPath,
-		}
-		vim.cmd [[packadd packer.nvim]]
-		return true
-	end
-	return false
-end
-
-local bootstrap = ensure_packer()
+vim.opt.rtp:prepend(lazypath)
 
 -- Load plugins
-require('packer').startup(function(use)
-	use 'wbthomason/packer.nvim' -- packer itself
-
+require('lazy').setup {
 	-- Tools
-	use {
+	{
 		'iamcco/markdown-preview.nvim',
-		run = function()
+		build = function()
 			vim.fn['mkdp#util#install']()
 		end,
-	}
+	},
 
 	-- Syntax / Highlighting
-	use 'elkowar/yuck.vim'
-	use { 'Fymyte/rasi.vim', ft = 'rasi' }
+	'elkowar/yuck.vim',
+	{ 'Fymyte/rasi.vim', ft = 'rasi' },
 
-	use {
+	{
 		'nvim-treesitter/nvim-treesitter',
-		requires = {
+		dependencies = {
 			'nvim-treesitter/nvim-treesitter-textobjects',
 			'neovim-treesitter/treesitter-parser-registry',
 			'kiyoon/repeatable-move.nvim',
@@ -65,38 +52,38 @@ require('packer').startup(function(use)
 			require 'core.configs.treesitter'
 			K.load 'treesitter'
 		end,
-	}
+	},
 
 	-- Writting
-	use {
+	{
 		'kevinhwang91/nvim-ufo',
-		requires = 'kevinhwang91/promise-async',
+		dependencies = 'kevinhwang91/promise-async',
 		config = function()
 			require('ufo').setup()
 		end,
-	}
+	},
 
-	use {
+	{
 		'chentoast/marks.nvim',
 		config = function()
 			require 'core.configs.marks'
 		end,
-	}
+	},
 
-	use 'tpope/vim-commentary'
-	use 'tpope/vim-surround'
-	use 'lambdalisue/suda.vim'
-	use 'mg979/vim-visual-multi'
-	use {
+	'tpope/vim-commentary',
+	'tpope/vim-surround',
+	'lambdalisue/suda.vim',
+	'mg979/vim-visual-multi',
+	{
 		'kevinhwang91/nvim-hlslens',
 		config = function()
 			require('hlslens').setup()
 		end,
-	}
+	},
 
-	use {
-		'phaazon/hop.nvim',
-		branch = 'v2',
+	{
+		'smoka7/hop.nvim',
+		version = '*',
 		config = function()
 			require('hop').setup {
 				keys = 'hjkl',
@@ -105,19 +92,19 @@ require('packer').startup(function(use)
 
 			K.load 'hop'
 		end,
-	}
+	},
 
-	use {
+	{
 		'windwp/nvim-autopairs',
 		config = function()
 			require 'core.configs.autopairs'
 		end,
-	}
+	},
 
 	-- LSP / Completions
-	use {
+	{
 		'hrsh7th/cmp-nvim-lsp',
-		requires = {
+		dependencies = {
 			'L3MON4D3/LuaSnip',
 			'hrsh7th/nvim-cmp',
 			'folke/neodev.nvim',
@@ -126,69 +113,72 @@ require('packer').startup(function(use)
 			'WhoIsSethDaniel/mason-tool-installer.nvim',
 			'neovim/nvim-lspconfig',
 			'stevearc/conform.nvim',
+			'SmiteshP/nvim-navic',
 		},
 		config = function()
 			require 'core.configs.mason'
 			K.load 'cmp'
 		end,
-	}
+	},
 
 	-- UI
-	use {
+	{
 		'catppuccin/nvim',
+		priority = 1000,
 		config = function()
 			require 'core.configs.theme'
 		end,
-	}
+	},
 
-	use {
+	{
 		'lukas-reineke/indent-blankline.nvim',
 		config = function()
 			require 'core.configs.indent-blankline'
 		end,
-	}
+	},
 
-	use 'tpope/vim-fugitive'
-	use {
+	'tpope/vim-fugitive',
+	{
 		'nvim-pack/nvim-spectre',
 		config = function()
 			require('spectre').setup()
 			K.load 'spectre'
 		end,
-	}
+	},
 
-	use {
+	{
 		'goolord/alpha-nvim',
-		requires = 'nvim-tree/nvim-web-devicons',
+		dependencies = 'nvim-tree/nvim-web-devicons',
 		config = function()
 			require 'core.configs.alpha'
 		end,
-	}
+	},
 
-	-- use 'preservim/tagbar'
+	-- 'preservim/tagbar',
 
-	use {
+	{
 		'akinsho/toggleterm.nvim',
 		config = function()
 			require 'core.configs.toggleterm'
 			K.load 'toggleterm'
 		end,
-	}
+	},
 
-	use {
+	{
 		'lewis6991/gitsigns.nvim',
-		requires = {
+		dependencies = {
 			'nvim-lua/plenary.nvim',
 		},
 		config = function()
 			require('gitsigns').setup()
 			K.load 'gitsigns'
 		end,
-	}
+	},
 
-	use {
+	{
 		'utilyre/barbecue.nvim',
-		requires = {
+		enabled = false, -- incompatible with Neovim 0.13 (BufModifiedSet removed)
+		dependencies = {
 			'neovim/nvim-lspconfig',
 			'SmiteshP/nvim-navic',
 			'nvim-tree/nvim-web-devicons',
@@ -196,23 +186,23 @@ require('packer').startup(function(use)
 		config = function()
 			require 'core.configs.barbecue'
 		end,
-	}
+	},
 
-	use {
+	{
 		'romgrk/barbar.nvim',
-		requires = {
+		dependencies = {
 			'nvim-tree/nvim-web-devicons',
 			'lewis6991/gitsigns.nvim',
 		},
 		config = function()
 			require 'core.configs.barbar'
 		end,
-	}
+	},
 
-	use {
+	{
 		'nvim-telescope/telescope.nvim',
 		tag = 'v0.2.2',
-		requires = {
+		dependencies = {
 			'nvim-lua/plenary.nvim',
 			'nvim-telescope/telescope-live-grep-args.nvim',
 		},
@@ -220,30 +210,29 @@ require('packer').startup(function(use)
 			require 'core.configs.telescope'
 			K.load 'telescope'
 		end,
-	}
+	},
 
-	use {
+	{
 		'folke/noice.nvim',
 		config = function()
 			require 'core.configs.noice'
 		end,
-	}
+	},
 
-	use {
+	{
 		'nvim-lualine/lualine.nvim',
-		requires = {
+		dependencies = {
 			'nvim-tree/nvim-web-devicons',
-			opt = true,
 		},
 		config = function()
 			require 'core.configs.lualine'
 		end,
-	}
+	},
 
-	use {
+	{
 		'nvim-neo-tree/neo-tree.nvim',
-		branch = 'v2.x',
-		requires = {
+		branch = 'v3.x',
+		dependencies = {
 			'nvim-lua/plenary.nvim',
 			'nvim-tree/nvim-web-devicons',
 			'MunifTanjim/nui.nvim',
@@ -252,9 +241,5 @@ require('packer').startup(function(use)
 			require 'core.configs.neo-tree'
 			K.load 'neotree'
 		end,
-	}
-
-	if bootstrap then
-		require('packer').sync()
-	end
-end)
+	},
+}

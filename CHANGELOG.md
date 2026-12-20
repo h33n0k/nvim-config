@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## 3.0.0 (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* **plugins:** Replaced `packer.nvim` with `lazy.nvim`
+
+### Features
+
+* **plugins:** Migrate plugin manager from `packer.nvim` to `lazy.nvim`
+* **hop:** Switch from archived `phaazon/hop.nvim` to `smoka7/hop.nvim`
+* **neo-tree:** Upgrade `neo-tree.nvim` to `v3.x`
+
+### Bug Fixes
+
+* **theme:** Set `priority = 1000` on `catppuccin/nvim` to avoid circular require with `barbar.nvim`
+* **barbecue:** Disable `barbecue.nvim` (incompatible with Neovim 0.13 `BufModifiedSet` removal)
+* **lsp:** Add `nvim-navic` to `cmp-nvim-lsp` dependencies
+
 ## 2.0.0 (2024-12-11)
 
 
