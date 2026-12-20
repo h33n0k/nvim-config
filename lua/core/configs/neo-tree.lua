@@ -8,6 +8,7 @@ require('neo-tree').setup {
 		},
 	},
 	filesystem = {
+		use_libuv_file_watcher = true,
 		commands = {
 			delete = function(state)
 				local path = state.tree:get_node().path

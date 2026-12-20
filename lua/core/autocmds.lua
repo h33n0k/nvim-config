@@ -1,3 +1,6 @@
+-- Hint (Thanks to dtr2300)
+-- https://gist.github.com/dtr2300/2f867c2b6c051e946ef23f92bd9d1180
+
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
@@ -88,3 +91,17 @@ autocmd('FocusGained', {
 autocmd('VimLeave', {
 	command = 'set guicursor=a:ver25',
 })
+
+-- Reload neo-tree filesystem
+for _, event in pairs {
+	'TermLeave',
+	'ShellFilterPost'
+} do
+	autocmd(event, {
+		callback = function()
+			if package.loaded['neo-tree.sources.manager'] then
+				require('neo-tree.sources.manager').refresh('filesystem')
+			end
+		end
+	})
+end
