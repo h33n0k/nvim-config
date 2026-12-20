@@ -97,8 +97,8 @@ local keymaps = {
 	neotree = {
 		deps = { 'neo-tree' },
 		maps = {
-			{ { 'n', 'x', 't' }, '<A-n>', '<Cmd>NeoTreeFocusToggle<CR>', { desc = 'Open file tree' } },
-			{ { 'n', 'x', 't' }, '<A-f>', '<Cmd>NeoTreeFloatToggle<CR>', { desc = 'Open floating file tree' } },
+			{ { 'n', 'x', 't' }, '<A-n>', '<Cmd>Neotree left toggle<CR>', { desc = 'Open file tree' } },
+			{ { 'n', 'x', 't' }, '<A-f>', '<Cmd>Neotree float toggle<CR>', { desc = 'Open floating file tree' } },
 		},
 	},
 	telescope = {
