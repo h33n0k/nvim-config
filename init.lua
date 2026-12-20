@@ -107,7 +107,7 @@ require('lazy').setup {
 		dependencies = {
 			'L3MON4D3/LuaSnip',
 			'hrsh7th/nvim-cmp',
-			'folke/neodev.nvim',
+			'folke/lazydev.nvim',
 			'williamboman/mason.nvim',
 			'williamboman/mason-lspconfig.nvim',
 			'WhoIsSethDaniel/mason-tool-installer.nvim',

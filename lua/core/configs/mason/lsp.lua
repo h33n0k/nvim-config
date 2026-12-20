@@ -5,7 +5,7 @@ local servers = require('core.configs.mason.servers').lsp
 local navic = require 'nvim-navic'
 local capabilities = vim.tbl_extend('keep', require('cmp_nvim_lsp').default_capabilities() or {}, {})
 
-require('neodev').setup()
+require('lazydev').setup()
 
 local defaultSetup = {
 	navic = true,
