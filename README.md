@@ -10,6 +10,10 @@ This setup is tailored to enhance my coding experience with Neovim, providing a 
 ![Static Badge](https://img.shields.io/badge/-mac-none?style=for-the-badge&logo=apple&logoColor=%23FFFFFF&labelColor=%23363A4F&color=%23a6da95)
 ![Static Badge](https://img.shields.io/badge/-windows-none?style=for-the-badge&logo=gnometerminal&logoColor=%23FFFFFF&labelColor=%23363A4F&color=%23a6da95)
 
+### Keymaps
+
+Explore the [keymap reference](KEYMAPS.md) for shortcuts grouped by workflow, modes and plugin controls.
+
 ### Installation :
 #### Unix like :
 ```bash
