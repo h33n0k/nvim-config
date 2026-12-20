@@ -32,9 +32,7 @@ require('lazy').setup {
 	-- Tools
 	{
 		'iamcco/markdown-preview.nvim',
-		build = function()
-			vim.fn['mkdp#util#install']()
-		end,
+		build = 'cd app && npm install',
 	},
 
 	-- Syntax / Highlighting
