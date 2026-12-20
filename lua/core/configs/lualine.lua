@@ -31,7 +31,7 @@ require('lualine').setup {
 		section_separators = '',
 		component_separators = '',
 		disabled_filetypes = {
-			'packer',
+			'lazy',
 			'neo-tree',
 		},
 		theme = transparent.theme(),

@@ -479,14 +479,14 @@ The loop generates groups **0 through 8** (`i - 1` for `i = 1..9`). For example,
 
 Sources: [configs/alpha.lua](lua/core/configs/alpha.lua) and [core/autocmds.lua](lua/core/autocmds.lua).
 
-| Key | Mode / context     | Action                          |
-| --- | ------------------ | ------------------------------- |
-| `f` | N, Alpha dashboard | Find a file with Telescope      |
-| `r` | N, Alpha dashboard | Browse recent files             |
-| `u` | N, Alpha dashboard | Sync plugins with `:PackerSync` |
-| `h` | N, Alpha dashboard | Open Neovim help                |
-| `q` | N, Alpha dashboard | Quit Neovim                     |
-| `q` | N, help buffer     | Close the help window           |
+| Key | Mode / context     | Action                         |
+| --- | ------------------ | ------------------------------ |
+| `f` | N, Alpha dashboard | Find a file with Telescope     |
+| `r` | N, Alpha dashboard | Browse recent files            |
+| `u` | N, Alpha dashboard | Sync plugins with `:Lazy sync` |
+| `h` | N, Alpha dashboard | Open Neovim help               |
+| `q` | N, Alpha dashboard | Quit Neovim                    |
+| `q` | N, help buffer     | Close the help window          |
 
 ---
 

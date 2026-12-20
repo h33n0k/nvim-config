@@ -17,7 +17,7 @@ dashboard.section.header.val = {
 dashboard.section.buttons.val = {
 	dashboard.button('f', '󰍉 Find File', ':Telescope find_files<CR>'),
 	dashboard.button('r', '󱫓 Recent Files', ':Telescope oldfiles<CR>'),
-	dashboard.button('u', '󰚰 Update Plugins', ':PackerSync<CR>'),
+	dashboard.button('u', '󰚰 Update Plugins', ':Lazy sync<CR>'),
 	dashboard.button('h', '󰘥 Help', ':help<CR>'),
 	dashboard.button('q', '󰿅 Quit Neovim', ':qa<CR>'),
 }
