@@ -30,6 +30,7 @@ require('neo-tree').setup {
 			always_show = {
 				'target',
 				'.env',
+				'terraform.tfvars',
 			},
 			hide_by_name = {
 				'.git',
