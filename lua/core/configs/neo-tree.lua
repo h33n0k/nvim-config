@@ -57,3 +57,23 @@ require('neo-tree').setup {
 		},
 	},
 }
+
+-- Watch for git changes
+local git_dir = vim.fn.getcwd() .. '/.git'
+if vim.uv.fs_stat(git_dir) then
+	local event = vim.uv.new_fs_event()
+	if event then
+		event:start(
+			git_dir,
+			{},
+			vim.schedule_wrap(function(err, filename)
+				if err or filename ~= 'index' then
+					return
+				end
+				if package.loaded['neo-tree.sources.manager'] then
+					require('neo-tree.sources.manager').refresh 'filesystem'
+				end
+			end)
+		)
+	end
+end
