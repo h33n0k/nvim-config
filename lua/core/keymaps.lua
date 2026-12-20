@@ -59,14 +59,16 @@ vim.keymap.set('', '<A-j>', '5j', { desc = 'Move 5 down' })
 vim.keymap.set('', '<A-k>', '5k', { desc = 'Move 5 up' })
 
 -- Panes
-vim.keymap.set('n', '<C-k>', ':wincmd k<CR>', { desc = 'Navigate top pane' })
-vim.keymap.set('n', '<C-j>', ':wincmd j<CR>', { desc = 'Navigate bottom pane' })
-vim.keymap.set('n', '<C-h>', ':wincmd h<CR>', { desc = 'Navigate left pane' })
-vim.keymap.set('n', '<C-l>', ':wincmd l<CR>', { desc = 'Navigate right pane' })
-vim.keymap.set('n', '<C-A-h>', ':vertical resize -15<CR>', { desc = 'Shrink pane horizontaly' })
-vim.keymap.set('n', '<C-A-j>', ':horizontal resize -5<CR>', { desc = 'Shrink pane verticaly' })
-vim.keymap.set('n', '<C-A-k>', ':horizontal resize +5<CR>', { desc = 'Expand pane verticaly' })
-vim.keymap.set('n', '<C-A-l>', ':vertical resize +15<CR>', { desc = 'Expand pane horizontaly' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-k>', '<Cmd>wincmd k<CR>', { desc = 'Navigate top pane' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-j>', '<Cmd>wincmd j<CR>', { desc = 'Navigate bottom pane' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-h>', '<Cmd>wincmd h<CR>', { desc = 'Navigate left pane' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-l>', '<Cmd>wincmd l<CR>', { desc = 'Navigate right pane' })
+
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-A-h>', '<Cmd>vertical resize -15<CR>', { desc = 'Shrink pane horizontaly' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-A-j>', '<Cmd>horizontal resize -5<CR>', { desc = 'Shrink pane verticaly' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-A-k>', '<Cmd>horizontal resize +5<CR>', { desc = 'Expand pane verticaly' })
+vim.keymap.set({ 'n', 'v', 'x', 't' }, '<C-A-l>', '<Cmd>vertical resize +15<CR>', { desc = 'Expand pane horizontaly' })
+
 vim.keymap.set('n', '<Leader>v', ':vs<CR>', { desc = 'Vertical split' })
 vim.keymap.set('n', '<Leader>s', ':split<CR>', { desc = 'Horizontal split' })
 
@@ -95,8 +97,8 @@ local keymaps = {
 	neotree = {
 		deps = { 'neo-tree' },
 		maps = {
-			{ 'n', '<A-n>', ':NeoTreeFocusToggle<CR>', { desc = 'Open file tree' } },
-			{ 'n', '<A-f>', ':NeoTreeFloatToggle<CR>', { desc = 'Open floating file tree' } },
+			{ { 'n', 'x', 't' }, '<A-n>', '<Cmd>NeoTreeFocusToggle<CR>', { desc = 'Open file tree' } },
+			{ { 'n', 'x', 't' }, '<A-f>', '<Cmd>NeoTreeFloatToggle<CR>', { desc = 'Open floating file tree' } },
 		},
 	},
 	telescope = {
